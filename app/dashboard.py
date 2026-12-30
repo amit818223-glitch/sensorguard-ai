@@ -58,15 +58,145 @@ def load_metrics_cached() -> dict:
 st.markdown(
     """
     <style>
-    .sg-banner {
-        padding: 1rem 1.25rem;
-        border-radius: 12px;
-        margin-bottom: 1rem;
-        border: 1px solid rgba(148, 163, 184, 0.25);
+    .stApp {
+        background: #0b1220;
+        color: #e5e7eb;
     }
-    .sg-normal { background: rgba(16, 185, 129, 0.12); border-left: 5px solid #10b981; }
-    .sg-warning { background: rgba(245, 158, 11, 0.14); border-left: 5px solid #f59e0b; }
-    .sg-critical { background: rgba(239, 68, 68, 0.14); border-left: 5px solid #ef4444; }
+    [data-testid="stAppViewContainer"] > .main {
+        background: #0b1220;
+    }
+    [data-testid="stHeader"] {
+        background: rgba(11, 18, 32, 0.92);
+    }
+    .block-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 1.8rem 2.4rem 3rem 2.4rem !important;
+    }
+    [data-testid="stSidebar"] {
+        background: #101b2d;
+        border-right: 1px solid #26364d;
+    }
+    [data-testid="stSidebar"] > div {
+        padding-top: 1.5rem;
+    }
+    h1 {
+        color: #f8fafc !important;
+        font-size: 2.15rem !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.04em;
+    }
+    h2, h3 {
+        color: #e2e8f0 !important;
+        font-weight: 700 !important;
+    }
+    p, label, [data-testid="stMarkdownContainer"] {
+        color: #cbd5e1;
+    }
+    [data-testid="stMetric"] {
+        background: linear-gradient(145deg, #17263b, #111c2e);
+        border: 1px solid #2b405b;
+        border-radius: 16px;
+        padding: 1.15rem 1.25rem;
+        min-height: 125px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    }
+    [data-testid="stMetricLabel"] {
+        color: #9fb0c5 !important;
+        font-size: .85rem !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stMetricValue"] {
+        color: #38bdf8 !important;
+        font-size: 1.85rem !important;
+        font-weight: 800 !important;
+    }
+    [data-testid="stMetricDelta"] {
+        font-size: .78rem !important;
+    }
+    [data-testid="stDataFrame"] {
+        border: 1px solid #2b405b;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    [data-testid="stPlotlyChart"] {
+        background: #111c2e;
+        border: 1px solid #26364d;
+        border-radius: 16px;
+        padding: .6rem;
+        margin-bottom: 1rem;
+    }
+    .sg-banner {
+        padding: 1.1rem 1.35rem;
+        border-radius: 14px;
+        margin: .5rem 0 1.4rem 0;
+        border: 1px solid rgba(148,163,184,.2);
+        line-height: 1.7;
+        color: #f8fafc;
+    }
+    .sg-normal {
+        background: linear-gradient(110deg, #10352e, #132b2c);
+        border-left: 5px solid #10b981;
+    }
+    .sg-warning {
+        background: linear-gradient(110deg, #382b12, #2a241b);
+        border-left: 5px solid #f59e0b;
+    }
+    .sg-critical {
+        background: linear-gradient(110deg, #3b1c26, #2b1b29);
+        border-left: 5px solid #ef4444;
+    }
+    .sg-section {
+        background: #111c2e;
+        border: 1px solid #26364d;
+        border-radius: 15px;
+        padding: 1rem 1.2rem;
+        margin: .6rem 0 1rem 0;
+    }
+    .sg-eyebrow {
+        color: #38bdf8;
+        font-size: .72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .13em;
+        margin-bottom: .35rem;
+    }
+    .sg-subtitle {
+        color: #94a3b8;
+        font-size: .92rem;
+        margin-top: -.6rem;
+        margin-bottom: 1.2rem;
+    }
+    div.stButton > button {
+        background: #0284c7;
+        color: white;
+        border: 1px solid #0ea5e9;
+        border-radius: 9px;
+        font-weight: 700;
+    }
+    div.stButton > button:hover {
+        background: #0369a1;
+        color: white;
+        border-color: #38bdf8;
+    }
+    [data-baseweb="select"] > div {
+        background: #17263b;
+        border-color: #334155;
+    }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+        color: #dbeafe;
+    }
+    hr {
+        border-color: #293b53;
+    }
+    @media (max-width: 900px) {
+        .block-container {
+            padding: 1rem !important;
+        }
+        h1 {
+            font-size: 1.55rem !important;
+        }
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -81,10 +211,16 @@ runs = load_runs_cached()
 metrics = load_metrics_cached()
 test_runs = set(bundle.metadata.get("test_runs", []))
 
-st.title("🛡️ SensorGuard AI — Intelligent Sensor Fault Detection")
-st.caption(
-    "Real industrial water-circulation testbed (SKAB) · Causal per-run calibration · "
-    "Grouped experiment splits (zero leakage) · Interactive Fault Lab & SHAP explanations"
+st.markdown(
+    """
+    <div class="sg-eyebrow">Industrial Intelligence Platform</div>
+    <h1>🛡️ SensorGuard AI</h1>
+    <div class="sg-subtitle">
+        Intelligent sensor monitoring, anomaly detection and fault diagnosis
+        &nbsp;·&nbsp; Powered by the SKAB industrial testbed
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 # Sidebar controls
@@ -159,6 +295,15 @@ else:
 
 inspect_idx = st.sidebar.slider("Inspect Timestamp (sample #)", 0, len(work_df) - 1, default_inspect)
 
+st.sidebar.divider()
+st.sidebar.subheader("Workspace")
+page = st.sidebar.radio(
+    "Navigate",
+    ["Live Monitoring", "Model Performance", "Fault Diagnosis"],
+    label_visibility="collapsed",
+)
+
+
 attribution = attribute_sensors(X_feats, row_idx=inspect_idx)
 top_sensor = str(attribution[0]["sensor"])
 sig_df = build_channel_signature_features(work_df, top_sensor, baseline)
@@ -182,11 +327,9 @@ if len(onset_candidates) > 0:
     hits = np.where(scores[first_onset:] >= threshold)[0]
     delay_text = f"{int(hits[0])} s" if len(hits) > 0 else "Missed"
 
-tab_live, tab_bench, tab_diag = st.tabs(
-    ["Live Telemetry & Fault Lab", "Model Benchmark (Held-Out SKAB)", "Fault Diagnosis & Rigor"]
-)
-
-with tab_live:
+if page == "Live Monitoring":
+    st.markdown("## Live monitoring")
+    st.caption("Current experiment telemetry, anomaly risk and sensor-level evidence.")
     sev = alert["severity"]
     banner_cls = "sg-critical" if sev == "critical" else ("sg-warning" if sev == "warning" else "sg-normal")
     st.markdown(
@@ -245,7 +388,7 @@ with tab_live:
         fig.add_vrect(x0=int(idx_inj[0]), x1=int(idx_inj[-1]), fillcolor="rgba(168,85,247,0.14)", line_width=0, row=2, col=1)
 
     fig.add_vline(x=inspect_idx, line_color="#22c55e", line_width=1.5, line_dash="dot")
-    fig.update_layout(height=500, margin=dict(l=20, r=20, t=40, b=20), legend=dict(orientation="h", y=1.08))
+    fig.update_layout(height=560, paper_bgcolor="#111c2e", plot_bgcolor="#111c2e", font=dict(color="#cbd5e1"), margin=dict(l=25, r=25, t=55, b=25), legend=dict(orientation="h", y=1.10), hovermode="x unified")
     st.plotly_chart(fig, width="stretch")
 
     c_left, c_right = st.columns(2)
@@ -262,7 +405,7 @@ with tab_live:
             color_continuous_scale="OrRd",
             labels={"contribution_pct": "Contribution %", "sensor": ""},
         )
-        fig_attr.update_layout(height=300, showlegend=False, coloraxis_showscale=False, margin=dict(l=10, r=10, t=10, b=10))
+        fig_attr.update_layout(height=360, paper_bgcolor="#111c2e", plot_bgcolor="#111c2e", font=dict(color="#cbd5e1"), showlegend=False, coloraxis_showscale=False, margin=dict(l=15, r=15, t=20, b=20))
         st.plotly_chart(fig_attr, width="stretch")
 
     with c_right:
@@ -277,7 +420,7 @@ with tab_live:
             color_continuous_scale="Blues",
             labels={"probability": "Probability", "fault": ""},
         )
-        fig_prob.update_layout(height=300, showlegend=False, coloraxis_showscale=False, margin=dict(l=10, r=10, t=10, b=10), xaxis_range=[0, 1])
+        fig_prob.update_layout(height=360, paper_bgcolor="#111c2e", plot_bgcolor="#111c2e", font=dict(color="#cbd5e1"), showlegend=False, coloraxis_showscale=False, margin=dict(l=15, r=15, t=20, b=20), xaxis_range=[0, 1])
         st.plotly_chart(fig_prob, width="stretch")
 
     if model_choice == "lgbm" and bundle.lgbm.model is not None:
@@ -285,7 +428,9 @@ with tab_live:
         shap_rows = explain_lgbm_row(bundle.lgbm.model, X_feats.iloc[[inspect_idx]], top_k=8)
         st.dataframe(pd.DataFrame(shap_rows), width="stretch", hide_index=True)
 
-with tab_bench:
+elif page == "Model Performance":
+    st.markdown("## Model performance")
+    st.caption("Held-out experiment evaluation and data-quality audit.")
     st.subheader("Held-Out Test Set Benchmark (Grouped Experiment Split)")
     comp_df = pd.read_csv(COMP_PATH)
     st.dataframe(comp_df, width="stretch", hide_index=True)
@@ -297,7 +442,7 @@ with tab_bench:
         value_name="score",
     )
     fig_m = px.bar(melt_df, x="metric", y="score", color="model", barmode="group", text_auto=".2f")
-    fig_m.update_layout(height=380, yaxis_range=[0, 1.08], legend=dict(orientation="h", y=1.12))
+    fig_m.update_layout(height=460, paper_bgcolor="#111c2e", plot_bgcolor="#111c2e", font=dict(color="#cbd5e1"), yaxis_range=[0, 1.08], legend=dict(orientation="h", y=1.12))
     st.plotly_chart(fig_m, width="stretch")
 
     audit = metrics["audit"]
@@ -313,7 +458,9 @@ with tab_bench:
         f"is excluded. No row index, elapsed time, or timestamp feature ever enters any model."
     )
 
-with tab_diag:
+elif page == "Fault Diagnosis":
+    st.markdown("## Fault diagnosis")
+    st.caption("Understand fault signatures, classifier performance and feature importance.")
     fd = metrics["fault_diagnosis"]
     st.subheader(f"7-Class Fault-Type Classifier · Macro F1 = {fd['macro_f1']:.4f}")
     st.caption(
