@@ -202,7 +202,9 @@ with tab_live:
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Risk Score", f"{alert['anomaly_score']:.3f}", f"Threshold: {threshold:.3f}")
     k2.metric("Primary Suspect", alert["primary_sensor"] if alert["is_anomaly"] else "None", f"{attribution[0]['contribution_pct']}% share")
-    diag_label = alert["fault_type"].replace("_", " ").title(); diag_sub = "Coupled sensors" if alert["fault_type"] == "process_anomaly" else f"{max(fault_probs.values()):.0%} conf."; k3.metric("Diagnosed Fault", diag_label, diag_sub)
+    diag_label = alert['fault_type'].replace('_', ' ').title()
+    diag_sub = 'Coupled sensors' if alert['fault_type'] == 'process_anomaly' else f'{max(fault_probs.values()):.0%} conf.'
+    k3.metric('Diagnosed Fault', diag_label, diag_sub)
     k4.metric("Detection Delay", delay_text, f"Inspect t={inspect_idx}")
 
     # Plot selected sensor + risk curve
@@ -339,5 +341,6 @@ with tab_diag:
     fig_imp = px.bar(imp_df, x="importance", y="feature", orientation="h", color="importance", color_continuous_scale="Viridis")
     fig_imp.update_layout(height=400, coloraxis_showscale=False)
     st.plotly_chart(fig_imp, width="stretch")
+
 
 
