@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Raw external data (download via scripts/download_skab.py; SKAB is GPL-3.0)
+data/raw/
+data/processed/
+
+# Local model artifacts (reproducible via scripts/train.py)
+artifacts/*.joblib
+artifacts/*.pkl
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.log
+.env

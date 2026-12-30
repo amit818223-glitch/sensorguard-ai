@@ -1,0 +1,4 @@
+model,threshold,pr_auc,roc_auc,f1,precision,recall,event_detection_rate,median_delay_sec,false_alarms_per_hour
+Rolling Z-Score (Baseline),0.4545,0.6606,0.7089,0.6617,0.5176,0.917,1.0,0.0,87.41
+Isolation Forest (Unsupervised),0.127,0.6102,0.7036,0.6511,0.5069,0.9101,1.0,0.0,97.86
+LightGBM (Supervised Causal),0.2075,0.8274,0.8118,0.7506,0.721,0.7827,1.0,4.0,36.1
